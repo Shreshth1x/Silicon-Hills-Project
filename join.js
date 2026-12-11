@@ -7,6 +7,20 @@
   if (!form || !status || !submit) return;
   const formInputs = [...form.querySelectorAll('input')];
 
+  // The signup service only accepts POST. A healthy service answers HEAD
+  // with 405. Check before asking anyone to fill out a legal agreement.
+  const unavailable = document.querySelector('.signup-unavailable');
+  if (unavailable) {
+    fetch(form.action, { method: 'HEAD', cache: 'no-store', credentials: 'omit' })
+      .then(response => {
+        if (response.status === 404 || response.status >= 500) {
+          unavailable.hidden = false;
+          form.hidden = true;
+        }
+      })
+      .catch(() => { /* Leave the normal submit and retry flow available. */ });
+  }
+
   let submissionId = createSubmissionId();
   let requestStarted = false;
   const defaultSubmitLabel = 'Email my confirmation link';

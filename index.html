@@ -1,180 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Silicon Hills Project</title>
-  <meta name="description" content="An independent, not-for-profit, non-dilutive builderspace at UT Austin.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silicon Hills</title>
+  <meta name="description" content="Silicon Hills is a nonprofit accelerator and founder community at the University of Texas at Austin. We operate independently of the University.">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="canonical" href="https://www.siliconhillsproject.com/">
-  <meta property="og:title" content="Silicon Hills Project">
-  <meta property="og:description" content="An independent, not-for-profit, non-dilutive builderspace at UT Austin.">
+  <meta property="og:title" content="Silicon Hills">
+  <meta property="og:description" content="Silicon Hills is a nonprofit accelerator and founder community at the University of Texas at Austin. We operate independently of the University.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.siliconhillsproject.com/">
-  <meta property="og:site_name" content="Silicon Hills Project">
+  <meta property="og:site_name" content="Silicon Hills">
+  <meta property="og:image" content="https://www.siliconhillsproject.com/assets/sh-copper.webp">
+  <meta property="og:image:alt" content="The Silicon Hills logo">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Silicon Hills Project">
-  <meta name="twitter:description" content="An independent, not-for-profit, non-dilutive builderspace at UT Austin.">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=blacklogo-1">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="/simple-pages.css?v=12">
-  <link rel="preload" as="image" href="/assets/wood-grain.webp">
-  <link rel="stylesheet" href="/wood-loader.css?v=3">
-  <link rel="stylesheet" href="/wood-hover.css?v=4">
-  <link rel="stylesheet" href="/wood-entry.css?v=2">
-  <link rel="stylesheet" href="/page-transitions.css?v=2">
-  <script src="/page-transitions.js?v=4"></script>
-
-  <noscript>
-    <style>
-      .home-page { visibility: visible !important; }
-    </style>
-  </noscript>
+  <link rel="icon" href="/assets/silicon-hills-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=56">
+  <link rel="stylesheet" href="/home.css?v=2">
 </head>
-<body class="landing-page is-loading">
-  <script>
-    (function () {
-      var shouldSettle = false;
-
-      try {
-        shouldSettle = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      } catch (error) {
-        /* Show the final page if the accessibility preference cannot be read. */
-        shouldSettle = true;
-      }
-
-      try {
-        var params = new URL(window.location.href).searchParams;
-        var performanceObject = window.performance;
-        var navigation = performanceObject && performanceObject.getEntriesByType
-          ? performanceObject.getEntriesByType("navigation")[0] : null;
-        var navigationType = navigation && navigation.type;
-        if (!navigationType && performanceObject && performanceObject.navigation) {
-          if (performanceObject.navigation.type === 1) navigationType = "reload";
-          else if (performanceObject.navigation.type === 2) navigationType = "back_forward";
-        }
-        shouldSettle = shouldSettle || navigationType === "back_forward"
-          || (navigationType !== "reload" && params.get("skip-intro") === "1");
-      } catch (error) {
-        /* The regular boot path will resolve the state below. */
-      }
-
-      /* Home links skip once. Refresh always assembles, even before the skip
-         query is cleaned up. History restores show the finished composition. */
-
-      document.body.classList.remove("is-loading");
-      document.body.classList.add("is-home-settled");
-      window.__shpWoodIntroRequested = !shouldSettle;
-      document.body.dataset.woodState = shouldSettle ? "settled" : "pending";
-      if (shouldSettle) document.body.classList.add("is-home-return");
-      if (!shouldSettle) {
-        document.body.classList.add("wood-intro-pending");
-        window.__shpWoodIntroFailOpen = function () {
-          if (window.__shpWoodIntroRecoveryTimer != null) {
-            window.clearTimeout(window.__shpWoodIntroRecoveryTimer);
-            window.__shpWoodIntroRecoveryTimer = null;
-          }
-          if (window.__shpWoodIntroRecoveryCleanup) {
-            window.__shpWoodIntroRecoveryCleanup();
-            window.__shpWoodIntroRecoveryCleanup = null;
-          }
-          window.__shpWoodIntroRequested = false;
-          if (window.SHPWoodLoader) {
-            window.SHPWoodLoader.finish();
-          } else {
-            document.body.classList.remove("wood-intro-pending", "wood-intro-running");
-            document.body.dataset.woodState = "settled";
-          }
-        };
-        /* A tiny controller may arrive slowly without losing the intro. Count
-           hard-stall recovery only while the page is visible, so a background
-           tab cannot consume its first-view animation before activation. */
-        var armRecovery = function () {
-          if (document.hidden) return;
-          if (!window.__shpWoodIntroFailOpen || window.__shpWoodIntroRecoveryTimer != null) return;
-          window.__shpWoodIntroRecoveryTimer = window.setTimeout(function () {
-            window.__shpWoodIntroRecoveryTimer = null;
-            if (document.hidden) return;
-            if (window.__shpWoodIntroFailOpen) window.__shpWoodIntroFailOpen();
-          }, 10000);
-        };
-        var onRecoveryVisibilityChange = function () {
-          if (document.hidden) {
-            window.clearTimeout(window.__shpWoodIntroRecoveryTimer);
-            window.__shpWoodIntroRecoveryTimer = null;
-          } else {
-            armRecovery();
-          }
-        };
-        window.__shpWoodIntroRecoveryCleanup = function () {
-          document.removeEventListener("visibilitychange", onRecoveryVisibilityChange);
-        };
-        document.addEventListener("visibilitychange", onRecoveryVisibilityChange);
-        armRecovery();
-      }
-    })();
-  </script>
+<body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="grain" aria-hidden="true"></div>
-  <span class="route-progress" data-route-progress aria-hidden="true"></span>
-
-  <main class="home-page" id="main-content">
-    <section class="home-screen logo-only-screen" aria-labelledby="home-title">
-      <h1 class="visually-hidden" id="home-title">Silicon Hills Project</h1>
-      <div class="logo-mosaic" data-logo-mosaic>
-        <a href="/about" class="logo-mosaic__tile logo-mosaic__tile--a logo-mosaic__tile--neutral" data-peel-tile data-block-id="a" data-block-side="left" aria-label="About the Silicon Hills Project">
-          <span class="logo-mosaic__fill logo-mosaic__fill--notes" aria-hidden="true"></span>
-        </a>
-        <a href="/about" class="logo-mosaic__tile logo-mosaic__tile--b" data-peel-tile data-block-id="b" data-block-side="right" aria-label="About the Silicon Hills Project">
-          <span class="logo-mosaic__fill logo-mosaic__fill--orange-soft" aria-hidden="true"></span>
-        </a>
-        <a href="/about" class="logo-mosaic__tile logo-mosaic__tile--c" data-peel-tile data-block-id="c" data-block-side="right" aria-label="About the Silicon Hills Project">
-          <span class="logo-mosaic__fill" aria-hidden="true"></span>
-        </a>
-        <a href="/about" class="logo-mosaic__tile logo-mosaic__tile--d" data-peel-tile data-block-id="d" data-block-side="left" aria-label="About the Silicon Hills Project">
-          <span class="logo-mosaic__fill logo-mosaic__fill--orange-soft-strong" aria-hidden="true"></span>
-        </a>
-        <a href="/about" class="logo-mosaic__tile logo-mosaic__tile--e" data-peel-tile data-block-id="e" data-block-side="left" aria-label="About the Silicon Hills Project">
-          <span class="logo-mosaic__fill" aria-hidden="true"></span>
-        </a>
-        <a href="/about" class="logo-mosaic__tile logo-mosaic__tile--f logo-mosaic__tile--neutral" data-peel-tile data-block-id="f" data-block-side="right" aria-label="About the Silicon Hills Project">
-          <span class="logo-mosaic__fill logo-mosaic__fill--mission" aria-hidden="true"></span>
-        </a>
-        <a href="/about" class="logo-mosaic__tile logo-mosaic__tile--g" data-peel-tile data-block-id="g" data-block-side="bottom" aria-label="About the Silicon Hills Project">
-          <span class="logo-mosaic__fill logo-mosaic__fill--launch" aria-hidden="true"></span>
-        </a>
-        <a href="/about" class="logo-mosaic__core" data-logo-core data-block-id="core" data-block-side="right" data-mission-link aria-label="Learn more about the Silicon Hills Project">
-          <span class="logo-mosaic__core-lockup">
-            <img src="assets/silicon-hills-lockup-stacked.svg" alt="Silicon Hills Project">
-          </span>
-          <span class="wood-entry" aria-hidden="true">
-            <span>Learn more</span>
-            <svg class="wood-entry__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
-              <path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
-      </div>
-    </section>
+  <header class="site-header">
+    <nav aria-label="Site">
+      <a href="/blog">Blog</a>
+      <a href="mailto:contact@siliconhillsproject.com">Contact</a>
+    </nav>
+    <nav aria-label="Get involved">
+      <a href="/refer">Refer a member</a>
+      <a class="apply" title="Apply via Google Forms (Google sign-in required)" aria-label="Apply (Google sign-in required)" href="https://forms.gle/cpnMY6kZ5T8prHWN9">Apply
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <img class="mark" src="/assets/sh-copper.webp" width="1080" height="923" alt="" fetchpriority="high">
+    <h1>Silicon Hills</h1>
+    <p class="intro">Silicon Hills is a nonprofit accelerator and founder community at the University of Texas at Austin, founded by <a href="https://www.linkedin.com/in/shreshthsaride/">Shreshth Saride</a>, <a href="https://www.linkedin.com/in/eeshwar-parasuramuni-a169b220a/">Eeshwar Parasuramuni</a>, and <a href="https://www.linkedin.com/in/jaden-george-9412a4361/">Jaden George</a>.</p>
+    <p>We operate independently of the University and aim to accelerate startups, incubate exceptional talent, and provide opportunities for the most ambitious students across Austin.</p>
+    <p>Austin will be the new frontier for technology, and our first cohort has raised <strong>over $9 million.</strong> This is just the beginning.</p>
+    <p class="closing">We are where the best in Texas collide to change the world.</p>
   </main>
-
-  <script src="/wood-loader.js?v=8" onerror="window.__shpWoodIntroFailOpen &amp;&amp; window.__shpWoodIntroFailOpen()"></script>
-  <script>
-    /* Slow delivery must not cancel a requested intro. Fail open only when the
-       parser-blocking controller actually failed to define itself. */
-    if (!window.SHPWoodLoader && window.__shpWoodIntroFailOpen) {
-      window.__shpWoodIntroFailOpen();
-    }
-    if (window.__shpWoodIntroRecoveryCleanup) {
-      window.__shpWoodIntroRecoveryCleanup();
-      window.__shpWoodIntroRecoveryCleanup = null;
-    }
-    window.__shpWoodIntroFailOpen = null;
-  </script>
-  <script defer src="/wood-hover.js?v=2"></script>
-  <script defer src="script.js?v=30"></script>
+  <footer class="site-footer">
+    <nav aria-label="Support Silicon Hills">
+      <a href="/donate">Donate</a>
+      <a href="/sponsorships">Sponsor</a>
+    </nav>
+    <nav aria-label="Directories">
+      <a href="/members">Member directory</a>
+      <a href="/companies">Company directory</a>
+    </nav>
+  </footer>
 </body>
 </html>

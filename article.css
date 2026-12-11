@@ -1,0 +1,140 @@
+.page {
+  max-width: 43rem;
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+  line-height: 1.72;
+  text-rendering: optimizeLegibility;
+}
+.page a { color: var(--orange); font-weight: 500; }
+.page a:hover { background: var(--highlight); }
+
+/* ---------- Masthead ---------- */
+.eyebrow{
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:normal;
+  text-transform:none;
+  color:var(--copy);
+}
+.eyebrow b{color:var(--ink);font-weight:600}
+h1{
+  font-size:clamp(2.35rem,6.5vw,3.5rem);
+  font-weight:500;
+  line-height:1.08;
+  letter-spacing:-.045em;
+  margin:.85rem 0 1.1rem;
+  text-wrap:balance;
+}
+.byline{font-style:italic;font-size:1.2rem;color:var(--ink)}
+.byline small{
+  display:block;
+  font-style:normal;
+  font-size:.8125rem;
+  letter-spacing:normal;
+  text-transform:none;
+  color:var(--copy);
+  margin-top:.45rem;
+}
+
+/* Header diagram */
+.diagram{display:block;width:100%;max-width:34rem;height:auto;margin:2.2rem 0 .4rem}
+.diagram .t{
+  stroke:var(--orange);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:170;stroke-dashoffset:0;
+}
+.diagram .drift{
+  stroke:#B9BCB4;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:3 7;opacity:1;
+}
+.diagram .scatter{fill:#C4C7C0}
+.diagram .joined{fill:var(--orange)}
+
+/* ---------- Article ---------- */
+article{margin-top:1.4rem}
+h2{
+  font-size:1.45rem;
+  font-weight:600;
+  letter-spacing:-.008em;
+  margin:3rem 0 1.1rem;
+  padding-top:2.2rem;
+  border-top:1px solid var(--ink-faint);
+}
+p{margin:0 0 1.25rem}
+article > p:last-of-type{margin-bottom:0}
+
+.lead::first-letter{
+  font-size:3.4em;
+  font-weight:500;
+  float:left;
+  line-height:.82;
+  padding:.08em .09em 0 0;
+}
+
+/* Dialogue inset */
+.dialogue{
+  margin:1.9rem 0;
+  padding-left:1.2rem;
+  border-left:2px solid var(--ink-faint);
+}
+.dialogue p{margin-bottom:1.05rem;font-size:.985em}
+.dialogue p:last-child{margin-bottom:0}
+.dialogue .aside{font-style:italic;color:var(--copy)}
+
+/* Parallel comparisons */
+.strophe{
+  margin:2.1rem 0;
+  padding-left:1.2rem;
+  border-left:2px solid var(--orange);
+}
+.strophe p{margin-bottom:.55rem;font-size:1.03em;line-height:1.55}
+.strophe p:last-child{margin-bottom:0}
+
+/* Margin timeline */
+.has-note{position:relative}
+.marginal{
+  display:block;
+  font-size:.8125rem;
+  line-height:1.5;
+  letter-spacing:normal;
+  text-transform:none;
+  color:var(--copy);
+  margin:0 0 .5rem;
+}
+.marginal b{color:var(--ink);font-weight:600}
+@media (min-width:1150px){
+  .marginal{
+    position:absolute;
+    top:.4em;
+    right:calc(100% + 2.4rem);
+    width:10.5rem;
+    text-align:right;
+    margin:0;
+  }
+}
+
+/* Pull quote */
+.pull{margin:3.1rem 0;text-align:center}
+.pull p{
+  font-size:clamp(1.7rem,4.5vw,2.15rem);
+  font-style:italic;
+  font-weight:500;
+  letter-spacing:-.01em;
+  margin:0;
+}
+.pull::before,.pull::after{
+  content:"";
+  display:block;
+  width:2.6rem;
+  height:1px;
+  background:var(--orange);
+  margin:1.05rem auto;
+}
+
+/* Sign-off */
+.signoff{margin-top:2.6rem}
+.signoff .name{
+  font-style:italic;
+  font-size:1.5rem;
+  margin-top:.35rem;
+}
+
+.back-blog { display:inline-block; margin-top:2.5rem; font-size:0.9375rem; }

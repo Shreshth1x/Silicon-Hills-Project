@@ -4,7 +4,7 @@
 
 .donate-intro {
   margin-bottom: 3rem;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: clamp(1rem, 1.8vw, 1.15rem);
   line-height: 1.6;
 }
@@ -14,7 +14,7 @@
   padding: 1rem 1.25rem;
   border-left: 2px solid var(--orange);
   background: var(--orange-soft);
-  color: var(--basalt);
+  color: var(--ink);
   font-size: 0.95rem;
   line-height: 1.7;
 }
@@ -32,7 +32,7 @@
 
 .donate-total__label {
   margin: 0;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
@@ -41,7 +41,7 @@
 .donate-total__amount {
   margin: 0.75rem 0 0.5rem;
   min-height: 1.15em;
-  color: var(--basalt);
+  color: var(--ink);
   font-size: clamp(2.75rem, 6vw, 4.25rem);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
@@ -52,7 +52,7 @@
 
 .donate-total__count {
   min-height: 1.6em;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: 0.85rem;
   line-height: 1.6;
 }
@@ -64,9 +64,10 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--orange);
-  background: var(--orange-soft);
-  color: var(--basalt);
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: var(--ink);
+  color: var(--sand);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.4;
@@ -74,9 +75,7 @@
   transition: background-color 180ms ease;
 }
 
-.donate-checkout:hover {
-  background: var(--orange-soft-strong);
-}
+.donate-checkout:hover { background: var(--orange); }
 
 .donate-checkout:focus-visible {
   outline: 2px solid var(--orange);
@@ -85,7 +84,7 @@
 
 .donate-action__note {
   margin-top: 1rem;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: 0.8rem;
   line-height: 1.7;
 }
@@ -96,7 +95,7 @@
 
 .donate-contributions h2 {
   margin-bottom: 1rem;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.5;
@@ -104,7 +103,7 @@
 
 .donate-status,
 .donate-empty {
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: 0.8125rem;
   line-height: 1.6;
 }
@@ -131,8 +130,8 @@
   padding: 0.8125rem 1rem;
   border: 0;
   border-radius: 0.5rem;
-  background: rgba(245, 237, 223, 0.42);
-  color: var(--basalt);
+  background: var(--orange-soft);
+  color: var(--ink);
   font-size: 0.875rem;
   line-height: 1.4;
 }
@@ -158,7 +157,7 @@
 
 .house-support__intro {
   margin: 0 0 2rem;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: clamp(1rem, 1.8vw, 1.15rem);
   line-height: 1.6;
 }
@@ -178,7 +177,7 @@
   border: 1px solid var(--ink-faint);
   border-radius: 0.75rem;
   background: var(--paper);
-  color: var(--basalt);
+  color: var(--ink);
   text-decoration: none;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
@@ -196,14 +195,14 @@
 
 .house-support__eyebrow {
   margin-bottom: 0.65rem;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: 0.75rem;
   line-height: 1.4;
 }
 
 .house-support__card h3 {
   margin: 0;
-  color: var(--basalt);
+  color: var(--ink);
   font-size: clamp(1.2rem, 2.4vw, 1.5rem);
   font-weight: 500;
   line-height: 1.3;
@@ -211,7 +210,7 @@
 
 .house-support__description {
   margin-top: 0.8rem;
-  color: var(--ink-dim);
+  color: var(--copy);
   font-size: 0.875rem;
   line-height: 1.65;
 }
@@ -223,7 +222,7 @@
   gap: 1rem;
   margin-top: auto;
   padding-top: 1.5rem;
-  color: var(--basalt);
+  color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;

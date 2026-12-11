@@ -1,0 +1,35 @@
+.simple-main { max-width: 44rem; line-height: 1.7; }
+.agreement-actions, .agreement-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+  color: var(--copy);
+  overflow-wrap: anywhere;
+}
+.agreement-meta { display: block; margin-top: 3rem; }
+article h1, article h2, article h3 {
+  text-wrap: balance;
+  font-weight: 530;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  break-after: avoid;
+}
+article h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+article h2 {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--ink-faint);
+  padding-top: 1.5rem;
+  font-size: 1.45rem;
+}
+article h3 { margin-top: 1.5rem; font-size: 1.15rem; }
+article p, article ul { margin-top: 1rem; color: var(--copy); }
+article ul { padding-left: 1.5rem; }
+article li + li { margin-top: 0.5rem; }
+@media print {
+  :root, body { display: block; background: white; padding: 0; }
+  .site-header, .site-footer, .skip-link, .agreement-actions, .simple-main > p:last-child { display: none; }
+  .simple-main { padding: 0; }
+}

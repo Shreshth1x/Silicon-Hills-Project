@@ -94,7 +94,7 @@ const server = http.createServer(async (req, res) => {
     let file = path.resolve(root, '.' + pathname);
     if (file !== root && !file.startsWith(root + path.sep)) return reply(res, 404, 'Not found');
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-    if (!fs.existsSync(file) && !path.extname(file)) file += '.html';
+    if (!fs.existsSync(file) && fs.existsSync(file + '.html')) file += '.html';
     if (!fs.existsSync(file) || !fs.statSync(file).isFile() || !types[path.extname(file)]) {
       return reply(res, 404, 'Not found');
     }

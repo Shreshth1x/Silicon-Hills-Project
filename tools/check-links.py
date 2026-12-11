@@ -21,13 +21,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ATTR_RE = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 SKIP_PREFIXES = ("http://", "https://", "mailto:", "tel:", "data:", "#", "//")
 
-# Old URLs that intentionally live on as vercel.json redirects.
-REDIRECTED = set()
+# Vercel serves both legacy redirects and rewrites to external services.
+ROUTED = set()
 try:
     import json
     with open(os.path.join(ROOT, "vercel.json")) as f:
-        for rule in json.load(f).get("redirects", []):
-            REDIRECTED.add(urllib.parse.unquote(rule["source"]))
+        config = json.load(f)
+        for rule in config.get("redirects", []) + config.get("rewrites", []):
+            ROUTED.add(urllib.parse.unquote(rule["source"]))
 except (OSError, ValueError, KeyError):
     pass
 
@@ -50,7 +51,7 @@ def exists_case_sensitive(path):
 def resolves(url_path):
     """Resolve an absolute site path the way Vercel (cleanUrls) would."""
     clean = urllib.parse.unquote(url_path.split("#")[0].split("?")[0])
-    if clean in REDIRECTED:
+    if clean in ROUTED:
         return True
     fs = os.path.join(ROOT, clean.lstrip("/"))
     candidates = [fs]

@@ -9,13 +9,19 @@
     {
       "source": "/api/membership/confirm",
       "destination": "https://us-central1-silicon-hills-memberships.cloudfunctions.net/confirmMembershipJoin"
-    },
-    {
-      "source": "/member-access-agreement/v3.2",
-      "destination": "https://us-central1-silicon-hills-memberships.cloudfunctions.net/viewMembershipAgreementV32"
     }
   ],
   "headers": [
+    {
+      "source": "/member-access-agreement/v3.2",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" },
+        { "key": "Referrer-Policy", "value": "strict-origin" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
     {
       "source": "/(members|companies|admin-login)",
       "headers": [
@@ -28,7 +34,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
         },
         {
           "key": "Permissions-Policy",
@@ -67,23 +73,33 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/mission",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/mission.html",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/get-involved",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/get-involved.html",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {

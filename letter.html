@@ -3,239 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Note to Investors and Innovators — The Silicon Hills Project</title>
+<title>Our Note to Investors and Innovators — Silicon Hills</title>
 <meta name="description" content="A founder's letter from the Silicon Hills Project: bridging UT's hardware and AI talent with Austin's tech ecosystem under one principle — Clustering Clarity.">
-<meta property="og:title" content="Our Note to Investors and Innovators — The Silicon Hills Project">
+<meta property="og:title" content="Our Note to Investors and Innovators — Silicon Hills">
 <meta property="og:description" content="Bridging UT's talent with Austin's tech scene. Clustering Clarity.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.siliconhillsproject.com/letter">
 <link rel="canonical" href="https://www.siliconhillsproject.com/letter">
-<link rel="icon" type="image/png" href="/assets/favicon.png?v=blacklogo-1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-  :root{
-    --sand:#CEC5B5;
-    --paper:#D9D0C0;
-    --ink:#362E25;
-    --ink-soft:#554838;
-    --hairline:#B8B2A7;
-    --wafer:#F7E8E0;
-    --copper:#C75B1F;
-    --copper-ink:#362E25;
-    --serif:"Inter", Arial, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    color-scheme:light;
-    background-color:var(--sand);
-    background-image:
-      radial-gradient(ellipse at 15% 15%, rgba(255, 252, 235, 0.16), transparent 70%),
-      linear-gradient(120deg, #d3caba, #c9bea9);
-    background-attachment:fixed;
-    color:var(--ink);
-    font-family:var(--serif);
-    font-size:1.155rem;
-    line-height:1.72;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  ::selection{background:#F7E8E0;color:var(--ink)}
-  a{color:var(--copper-ink);text-decoration:underline;text-decoration-color:var(--copper);text-decoration-thickness:1px;text-underline-offset:3px}
-  a:focus-visible{outline:2px solid var(--copper-ink);outline-offset:3px;border-radius:2px}
-
-  .page{max-width:43rem;margin-inline:auto;padding:clamp(2.75rem,7vw,5.25rem) 1.35rem 3.5rem}
-
-  /* ---------- Breadcrumbs ---------- */
-  .crumbs{
-    display:flex;
-    justify-content:space-between;
-    gap:1rem;
-    flex-wrap:wrap;
-    margin-bottom:2.6rem;
-    font-family:var(--serif);
-    font-size:.66rem;
-    font-weight:500;
-    letter-spacing:normal;
-    text-transform:none;
-  }
-  .crumbs a{color:var(--ink-soft);text-decoration:none}
-  .crumbs a:hover{color:var(--copper-ink)}
-
-  /* ---------- Masthead ---------- */
-  .eyebrow{
-    font-family:var(--serif);
-    font-size:.72rem;
-    font-weight:500;
-    letter-spacing:normal;
-    text-transform:none;
-    color:var(--ink-soft);
-  }
-  .eyebrow b{color:var(--copper-ink);font-weight:600}
-  h1{
-    font-size:clamp(2.35rem,6.5vw,3.5rem);
-    font-weight:500;
-    line-height:1.08;
-    letter-spacing:-.015em;
-    margin:.85rem 0 1.1rem;
-    text-wrap:balance;
-  }
-  .byline{font-style:italic;font-size:1.2rem;color:var(--ink)}
-  .byline small{
-    display:block;
-    font-style:normal;
-    font-family:var(--serif);
-    font-size:.68rem;
-    letter-spacing:normal;
-    text-transform:none;
-    color:var(--ink-soft);
-    margin-top:.45rem;
-  }
-
-  /* ---------- Cluster diagram (signature) ---------- */
-  .cluster{display:block;width:100%;max-width:34rem;height:auto;margin:2.2rem 0 .4rem}
-  .cluster .t{
-    stroke:var(--copper);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:170;stroke-dashoffset:0;animation:none;
-  }
-  .cluster .drift{
-    stroke:#B9BCB4;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:3 7;opacity:1;animation:none;
-  }
-  .cluster .n{opacity:1;animation:none}
-  .cluster .scatter{fill:#C4C7C0}
-  .cluster .joined{fill:var(--copper)}
-  @media (prefers-reduced-motion: reduce){
-    .cluster .t{animation:none;stroke-dashoffset:0}
-    .cluster .drift,.cluster .n{animation:none;opacity:1}
-  }
-
-  /* ---------- Article ---------- */
-  article{margin-top:1.4rem}
-  h2{
-    font-size:1.45rem;
-    font-weight:600;
-    letter-spacing:-.008em;
-    margin:3rem 0 1.1rem;
-    padding-top:2.2rem;
-    border-top:1px solid var(--hairline);
-  }
-  p{margin:0 0 1.25rem}
-  article > p:last-of-type{margin-bottom:0}
-
-  .lead::first-letter{
-    font-size:3.4em;
-    font-weight:500;
-    float:left;
-    line-height:.82;
-    padding:.08em .09em 0 0;
-  }
-
-  /* Dialogue inset */
-  .dialogue{
-    margin:1.9rem 0;
-    padding-left:1.2rem;
-    border-left:2px solid var(--hairline);
-  }
-  .dialogue p{margin-bottom:1.05rem;font-size:.985em}
-  .dialogue p:last-child{margin-bottom:0}
-  .dialogue .aside{font-style:italic;color:var(--ink-soft)}
-
-  /* Parallel comparisons */
-  .strophe{
-    margin:2.1rem 0;
-    padding-left:1.2rem;
-    border-left:2px solid var(--copper);
-  }
-  .strophe p{margin-bottom:.55rem;font-size:1.03em;line-height:1.55}
-  .strophe p:last-child{margin-bottom:0}
-
-  /* Margin timeline */
-  .has-note{position:relative}
-  .marginal{
-    display:block;
-    font-family:var(--serif);
-    font-size:.66rem;
-    line-height:1.5;
-    letter-spacing:normal;
-    text-transform:none;
-    color:var(--ink-soft);
-    margin:0 0 .5rem;
-  }
-  .marginal b{color:var(--copper-ink);font-weight:600}
-  @media (min-width:1150px){
-    .marginal{
-      position:absolute;
-      top:.4em;
-      right:calc(100% + 2.4rem);
-      width:10.5rem;
-      text-align:right;
-      margin:0;
-    }
-  }
-
-  /* Pull quote */
-  .pull{margin:3.1rem 0;text-align:center}
-  .pull p{
-    font-size:clamp(1.7rem,4.5vw,2.15rem);
-    font-style:italic;
-    font-weight:500;
-    letter-spacing:-.01em;
-    margin:0;
-  }
-  .pull::before,.pull::after{
-    content:"";
-    display:block;
-    width:2.6rem;
-    height:1px;
-    background:var(--copper);
-    margin:1.05rem auto;
-  }
-
-  /* Sign-off */
-  .signoff{margin-top:2.6rem}
-  .signoff .name{
-    font-style:italic;
-    font-size:1.5rem;
-    margin-top:.35rem;
-  }
-
-  footer{
-    margin-top:4.2rem;
-    padding-top:1.3rem;
-    border-top:1px solid var(--hairline);
-    display:flex;
-    justify-content:space-between;
-    gap:1rem;
-    flex-wrap:wrap;
-    font-family:var(--serif);
-    font-size:.66rem;
-    letter-spacing:normal;
-    text-transform:none;
-    color:var(--ink-soft);
-  }
-  footer a{color:var(--ink-soft);text-decoration:none}
-  footer a:hover{color:var(--copper-ink)}
-</style>
-  <link rel="stylesheet" href="/page-transitions.css?v=2">
-  <script src="/page-transitions.js?v=4"></script>
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" type="image/svg+xml" href="/assets/silicon-hills-mark.svg">
+<link rel="stylesheet" href="/styles.css?v=56">
+<link rel="stylesheet" href="/simple-pages.css?v=14">
+<link rel="stylesheet" href="/article.css">
 </head>
-<body>
-<div class="page">
+<body class="simple-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav aria-label="Site">
+      <a href="/blog">Blog</a>
+      <a href="mailto:contact@siliconhillsproject.com">Contact</a>
+    </nav>
+    <a class="brand" href="/" aria-label="Silicon Hills home">
+      <img src="/assets/sh-copper.webp" width="42" height="36" alt="">
+      Silicon Hills
+    </a>
+    <nav aria-label="Get involved">
+      <a href="/refer">Refer a member</a>
+      <a class="apply" title="Apply via Google Forms (Google sign-in required)" aria-label="Apply (Google sign-in required)" href="https://forms.gle/cpnMY6kZ5T8prHWN9">Apply
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </nav>
+  </header>
 
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="/?skip-intro=1">&larr; Silicon Hills Project</a>
-    <a href="/blog">Blog &rarr;</a>
-  </nav>
+  <main class="simple-main page" id="main-content">
 
   <header>
     <p class="eyebrow"><b>The Silicon Hills Project</b> · Austin, Texas</p>
     <h1>Our Note to Investors and&nbsp;Innovators</h1>
     <p class="byline">Jaden George <small>Founder’s Letter</small></p>
 
-    <svg class="cluster" viewBox="0 0 560 96" role="img" aria-label="Scattered points on the left joining into a connected cluster on the right — Clustering Clarity">
+    <svg class="diagram" viewBox="0 0 560 96" role="img" aria-label="Scattered points on the left joining into a connected cluster on the right — Clustering Clarity">
       <!-- drift path: from scatter toward the cluster -->
       <path class="drift" d="M205 44 h56 l20 12 h77 l12 -8 h20"/>
       <!-- copper traces (45° PCB routing) -->
@@ -313,12 +120,18 @@
 
   </article>
 
-  <footer>
-    <span>The Silicon Hills Project</span>
-    <a href="/blog">Back to Blog &rarr;</a>
-    <span>Austin, TX</span>
-  </footer>
+  <a class="back-blog" href="/blog">&larr; Back to Blog</a>
+  </main>
 
-</div>
+  <footer class="site-footer">
+    <nav aria-label="Support Silicon Hills">
+      <a href="/donate">Donate</a>
+      <a href="/sponsorships">Sponsor</a>
+    </nav>
+    <nav aria-label="Directories">
+      <a href="/members">Member directory</a>
+      <a href="/companies">Company directory</a>
+    </nav>
+  </footer>
 </body>
 </html>

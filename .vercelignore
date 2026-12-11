@@ -5,6 +5,8 @@
 output/
 outputs/
 tmp/
+preview/
+notes/_template.html
 tests/
 tools/
 assets/asset-4.svg
