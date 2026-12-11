@@ -2,8 +2,7 @@
 
 `/members` and `/companies` are visible only to admins. `middleware.js`
 (Vercel Routing Middleware) checks a signed session cookie on every request
-and sends everyone else to `/admin-login`. When no session secret is configured,
-both routes lead to the contact page for introductions. Admins share one password.
+and sends everyone else to `/admin-login`. Admins share one password.
 Sessions last 12 hours; **Log out** on either directory ends one early.
 
 ## Setup

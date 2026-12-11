@@ -7,18 +7,11 @@ export const config = {
 };
 
 export default async function middleware(request) {
-  const url = new URL(request.url);
-  const directory = url.pathname.replace(/\.html$/, "");
-  // Until admin sessions are configured, offer introductions without exposing
-  // a roster or sending visitors to a login form that cannot succeed.
-  if (!process.env.ADMIN_SESSION_SECRET) {
-    return Response.redirect(new URL(directory === "/companies" ? "/contact#companies" : "/contact#members", url), 302);
-  }
-
   const token = readCookie(request.headers.get("cookie"), COOKIE_NAME);
   if (await verifySessionToken(token, process.env.ADMIN_SESSION_SECRET)) return undefined;
 
+  const url = new URL(request.url);
   const login = new URL("/admin-login", url);
-  login.searchParams.set("next", directory);
+  login.searchParams.set("next", url.pathname.replace(/\.html$/, ""));
   return Response.redirect(login, 302);
 }

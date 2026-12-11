@@ -28,28 +28,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- ★ Page title: "Note title — Blog · Silicon Hills" -->
-<title>TITLE — Blog · Silicon Hills</title>
+<!-- ★ Page title: "Note title — Blog · Silicon Hills Project" -->
+<title>TITLE — Blog · Silicon Hills Project</title>
 <!-- ★ One-sentence description of this note (shows in search + link previews) -->
 <meta name="description" content="DESCRIPTION.">
 <!-- ★ Canonical: replace SLUG with this file's name (no .html) -->
 <link rel="canonical" href="https://www.siliconhillsproject.com/notes/SLUG">
-<meta property="og:title" content="TITLE — Silicon Hills">
+<meta property="og:title" content="TITLE — Silicon Hills Project">
 <meta property="og:description" content="DESCRIPTION.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.siliconhillsproject.com/notes/SLUG">
-<meta property="og:site_name" content="Silicon Hills">
-<link rel="icon" type="image/svg+xml" href="/assets/silicon-hills-mark.svg">
-<link rel="stylesheet" href="/styles.css?v=55">
-<link rel="stylesheet" href="/simple-pages.css?v=13">
+<meta property="og:site_name" content="Silicon Hills Project">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=blacklogo-1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
+  :root{
+    --sand:#CEC5B5;
+    --paper:#D9D0C0;
+    --ink:#362E25;
+    --ink-soft:#554838;
+    --hairline:#B8B2A7;
+    --wafer:#F7E8E0;
+    --copper:#C75B1F;
+    --copper-ink:#362E25;
+    --serif:"Inter", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    font-size:clamp(1rem, 2.5vw, 1.125rem);
+    color-scheme:light;
+    background-color:var(--sand);
+    background-image:
+      radial-gradient(ellipse at 15% 15%, rgba(255, 252, 235, 0.16), transparent 70%),
+      linear-gradient(120deg, #d3caba, #c9bea9);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:1.155rem;
     line-height:1.72;
+    -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
   }
-  a{color:var(--basalt);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1px;text-underline-offset:3px}
-  a:focus-visible{outline:2px solid var(--basalt);outline-offset:3px;border-radius:2px}
+  ::selection{background:#F7E8E0;color:var(--ink)}
+  a{color:var(--copper-ink);text-decoration:underline;text-decoration-color:var(--copper);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--copper-ink);outline-offset:3px;border-radius:2px}
 
   .page{max-width:43rem;margin-inline:auto;padding:clamp(2.75rem,7vw,5.25rem) 1.35rem 3.5rem}
 
@@ -57,27 +81,28 @@
   .crumbs{
     display:flex;
     justify-content:space-between;
-    align-items:center;
     gap:1rem;
     flex-wrap:wrap;
     margin-bottom:2.6rem;
-    font-size:.8125rem;
+    font-family:var(--serif);
+    font-size:.66rem;
     font-weight:500;
     letter-spacing:normal;
     text-transform:none;
   }
-  .crumbs a:not(.simple-back){color:var(--ink-dim);text-decoration:none}
-  .crumbs a:hover{color:var(--orange)}
+  .crumbs a{color:var(--ink-soft);text-decoration:none}
+  .crumbs a:hover{color:var(--copper-ink)}
 
   /* ---------- Masthead ---------- */
   .eyebrow{
+    font-family:var(--serif);
     font-size:.72rem;
     font-weight:500;
     letter-spacing:normal;
     text-transform:none;
-    color:var(--ink-dim);
+    color:var(--ink-soft);
   }
-  .eyebrow b{color:var(--basalt);font-weight:600}
+  .eyebrow b{color:var(--copper-ink);font-weight:600}
   h1{
     font-size:clamp(2.35rem,6.5vw,3.5rem);
     font-weight:500;
@@ -86,14 +111,15 @@
     margin:.85rem 0 1.1rem;
     text-wrap:balance;
   }
-  .byline{font-style:italic;font-size:1.2rem;color:var(--basalt)}
+  .byline{font-style:italic;font-size:1.2rem;color:var(--ink)}
   .byline small{
     display:block;
     font-style:normal;
-    font-size:.8125rem;
+    font-family:var(--serif);
+    font-size:.68rem;
     letter-spacing:normal;
     text-transform:none;
-    color:var(--ink-dim);
+    color:var(--ink-soft);
     margin-top:.45rem;
   }
 
@@ -104,7 +130,7 @@
      .scatter gray nodes · .joined copper nodes            */
   .diagram{display:block;width:100%;max-width:34rem;height:auto;margin:2.2rem 0 .4rem}
   .diagram .t{
-    stroke:var(--orange);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;
+    stroke:var(--copper);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;
     stroke-dasharray:170;stroke-dashoffset:0;animation:none;
   }
   .diagram .drift{
@@ -113,7 +139,7 @@
   }
   .diagram .n{opacity:1;animation:none}
   .diagram .scatter{fill:#C4C7C0}
-  .diagram .joined{fill:var(--orange)}
+  .diagram .joined{fill:var(--copper)}
   @media (prefers-reduced-motion: reduce){
     .diagram .t{animation:none;stroke-dashoffset:0}
     .diagram .drift,.diagram .n{animation:none;opacity:1}
@@ -127,7 +153,7 @@
     letter-spacing:-.008em;
     margin:3rem 0 1.1rem;
     padding-top:2.2rem;
-    border-top:1px solid var(--ink-faint);
+    border-top:1px solid var(--hairline);
   }
   p{margin:0 0 1.25rem}
   article > p:last-of-type{margin-bottom:0}
@@ -144,17 +170,17 @@
   .dialogue{
     margin:1.9rem 0;
     padding-left:1.2rem;
-    border-left:2px solid var(--ink-faint);
+    border-left:2px solid var(--hairline);
   }
   .dialogue p{margin-bottom:1.05rem;font-size:.985em}
   .dialogue p:last-child{margin-bottom:0}
-  .dialogue .aside{font-style:italic;color:var(--ink-dim)}
+  .dialogue .aside{font-style:italic;color:var(--ink-soft)}
 
   /* Parallel comparisons */
   .strophe{
     margin:2.1rem 0;
     padding-left:1.2rem;
-    border-left:2px solid var(--orange);
+    border-left:2px solid var(--copper);
   }
   .strophe p{margin-bottom:.55rem;font-size:1.03em;line-height:1.55}
   .strophe p:last-child{margin-bottom:0}
@@ -163,14 +189,15 @@
   .has-note{position:relative}
   .marginal{
     display:block;
-    font-size:.8125rem;
+    font-family:var(--serif);
+    font-size:.66rem;
     line-height:1.5;
     letter-spacing:normal;
     text-transform:none;
-    color:var(--ink-dim);
+    color:var(--ink-soft);
     margin:0 0 .5rem;
   }
-  .marginal b{color:var(--basalt);font-weight:600}
+  .marginal b{color:var(--copper-ink);font-weight:600}
   @media (min-width:1150px){
     .marginal{
       position:absolute;
@@ -196,7 +223,7 @@
     display:block;
     width:2.6rem;
     height:1px;
-    background:var(--orange);
+    background:var(--copper);
     margin:1.05rem auto;
   }
 
@@ -211,29 +238,29 @@
   footer{
     margin-top:4.2rem;
     padding-top:1.3rem;
-    border-top:1px solid var(--ink-faint);
+    border-top:1px solid var(--hairline);
     display:flex;
     justify-content:space-between;
     gap:1rem;
     flex-wrap:wrap;
-    font-size:.8125rem;
+    font-family:var(--serif);
+    font-size:.66rem;
     letter-spacing:normal;
     text-transform:none;
-    color:var(--ink-dim);
+    color:var(--ink-soft);
   }
-  footer a{color:var(--ink-dim);text-decoration:none}
-  footer a:hover{color:var(--basalt)}
+  footer a{color:var(--ink-soft);text-decoration:none}
+  footer a:hover{color:var(--copper-ink)}
 </style>
+  <link rel="stylesheet" href="/page-transitions.css?v=2">
+  <script src="/page-transitions.js?v=4"></script>
 </head>
 <body>
 <div class="page">
 
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="simple-back" href="/" aria-label="Silicon Hills home">
-      <img src="/assets/silicon-hills-mark.svg" width="34" height="27" alt="">
-      Silicon Hills
-    </a>
-    <a href="/blog">Blog &rarr;</a>
+    <a href="/blog">&larr; Blog</a>
+    <a href="/?skip-intro=1">Silicon Hills Project</a>
   </nav>
 
   <header>
