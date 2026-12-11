@@ -64,9 +64,10 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--orange);
-  background: var(--orange-soft);
-  color: var(--basalt);
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: var(--orange);
+  color: var(--paper);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.4;
@@ -74,9 +75,7 @@
   transition: background-color 180ms ease;
 }
 
-.donate-checkout:hover {
-  background: var(--orange-soft-strong);
-}
+.donate-checkout:hover { background: var(--action-hover); }
 
 .donate-checkout:focus-visible {
   outline: 2px solid var(--orange);
@@ -131,7 +130,7 @@
   padding: 0.8125rem 1rem;
   border: 0;
   border-radius: 0.5rem;
-  background: rgba(245, 237, 223, 0.42);
+  background: var(--orange-soft);
   color: var(--basalt);
   font-size: 0.875rem;
   line-height: 1.4;

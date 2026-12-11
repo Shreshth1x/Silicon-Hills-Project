@@ -1,0 +1,209 @@
+@font-face {
+  font-family: Caveat;
+  src: url("/assets/fonts/caveat-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  width: min(88%, 72rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+}
+
+.home :where(a:not(.skip-link)) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead, .colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.masthead { padding-top: clamp(1.5rem, 4.5vh, 3.5rem); }
+
+.brand, .site-links, .site-links a, .actions, .actions a, .directories, .directories a, .location {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 0.75rem;
+  font-size: 1.625rem;
+  font-weight: 570;
+  letter-spacing: -0.055em;
+}
+
+.brand img { width: 1.7em; height: auto; }
+
+.site-links {
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: 0.9375rem;
+  letter-spacing: -0.015em;
+  font-weight: 450;
+}
+
+.site-links a, .directories a { min-height: 2.75rem; gap: 0.35em; }
+.site-links a:hover, .directories a:hover { color: var(--orange); }
+
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-links .arrow { width: 0.88em; height: 0.88em; }
+
+.home main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 7%;
+  align-items: center;
+  padding-block: clamp(2rem, 35vh - 13rem, 9rem);
+}
+
+.introduction h1 {
+  margin-bottom: 1.65rem;
+  font-size: clamp(2rem, 4.05vw, 3.32rem);
+  font-weight: 520;
+  line-height: 1.1;
+  letter-spacing: -0.059em;
+  text-wrap: balance;
+}
+
+.introduction p {
+  max-width: 35.75rem;
+  color: var(--ink-dim);
+  font-size: clamp(1rem, 1.32vw, 1.11rem);
+  line-height: 1.65;
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+}
+
+.introduction p + p { margin-top: 1em; }
+
+.introduction p a {
+  color: var(--basalt);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #b3afa6;
+  text-underline-offset: 0.17em;
+}
+
+.introduction p a:hover {
+  color: var(--orange);
+  text-decoration-color: currentColor;
+}
+
+.introduction strong { font-weight: 600; color: var(--basalt); }
+
+@media (min-width: 18rem) {
+  .introduction p a, .introduction strong { white-space: nowrap; }
+}
+
+.actions {
+  gap: 0.875rem;
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.actions a {
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1.375rem;
+  min-height: 3.125rem;
+  border-radius: 0.4rem;
+  border: 1px solid #ccc8be;
+}
+
+.actions .apply { background: var(--orange); color: white; border-color: var(--orange); }
+.actions .apply:hover { background: #a34b00; border-color: #a34b00; }
+.actions .refer:hover { color: var(--orange); border-color: currentColor; }
+
+.photograph {
+  width: 96%;
+  justify-self: center;
+  transform: rotate(3deg);
+  padding: 3.6% 3.6% 0;
+  background: var(--paper);
+  box-shadow: 0 1px 3px #43331822, 0 5px 12px -4px #4333181a, 0 22px 36px -18px #4333182b;
+}
+
+.photograph img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photograph figcaption {
+  padding: 0.65em 0 0.8em;
+  text-align: center;
+  font: 500 clamp(1.35rem, 2.1vw, 1.875rem)/1.1 Caveat, cursive;
+  color: #35322e;
+}
+
+.colophon {
+  border-top: 1px solid #e5e2db;
+  padding-block: 1.25rem 1.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-dim);
+  letter-spacing: -0.01em;
+}
+
+.location { gap: 0.625rem; }
+.location svg { color: var(--orange); }
+.directories { gap: 1.625rem; }
+.directories svg { margin-right: -1rem; }
+
+@media (max-width: 56rem) {
+  .home { width: min(100% - 3rem, 38rem); }
+  .home main {
+    grid-template-columns: 1fr;
+    gap: 3.75rem;
+    padding-block: 4.25rem;
+  }
+  .introduction h1 { font-size: clamp(1.6rem, 7.55vw, 3.2rem); }
+  .introduction p { max-width: none; font-size: 1.0625rem; }
+  .photograph { max-width: 25rem; padding: 0.875rem 0.875rem 0; }
+  .photograph figcaption { font-size: 1.65rem; }
+}
+
+@media (max-width: 39rem) {
+  .masthead { align-items: flex-start; flex-direction: column; gap: 0.75rem; padding-top: 1.5rem; }
+  .site-links { gap: 0 1.25rem; flex-wrap: wrap; font-size: 0.875rem; }
+  .home main { padding-block: 2.25rem 3.75rem; gap: 3rem; }
+  .introduction p { font-size: 1rem; }
+  .introduction h1 { margin-bottom: 1.375rem; }
+  .actions { gap: 0.625rem; font-size: 0.875rem; }
+  .actions a { flex: auto; gap: 0.5rem; padding-inline: 0.65rem; }
+  .photograph { padding: 3.5% 3.5% 0; }
+  .photograph figcaption { font-size: 1.45rem; }
+  .colophon { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
+  .directories { font-size: 0.8125rem; }
+}
+
+@media (max-width: 23rem) {
+  .home { width: calc(100% - 2rem); }
+  .brand { font-size: 1.375rem; }
+  .site-links { gap: 0.875rem; }
+  .actions { align-items: stretch; flex-direction: column; }
+  .directories { gap: 0.875rem; }
+  .directories svg { margin-right: -0.5rem; }
+}
+
+@media (max-width: 39rem) and (max-height: 45rem) {
+  .masthead { gap: 0.375rem; padding-top: 1.125rem; }
+  .home main { padding-top: 1.25rem; }
+  .introduction p { font-size: 0.9375rem; line-height: 1.55; }
+  .actions { margin-top: 1.25rem; }
+}

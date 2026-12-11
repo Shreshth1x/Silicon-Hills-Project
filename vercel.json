@@ -67,23 +67,33 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/mission",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/mission.html",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/get-involved",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/get-involved.html",
-      "destination": "/about",
+      "destination": "/",
       "permanent": true
     },
     {

@@ -36,6 +36,16 @@ test("password comparison and post-login destinations", async () => {
   assert.equal(safeNextPath(null), "/members");
 });
 
+test("unconfigured directories offer introductions without serving private pages", async () => {
+  delete process.env.ADMIN_SESSION_SECRET;
+  const { default: middleware } = await loadMiddleware();
+  for (const path of ["members", "members.html", "companies", "companies.html"]) {
+    const response = await middleware(new Request("https://example.com/" + path));
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("location"), "https://example.com/contact#" + path.split(".")[0]);
+  }
+});
+
 test("middleware sends visitors without a session to the login page", async () => {
   process.env.ADMIN_SESSION_SECRET = SECRET;
   const { default: middleware } = await loadMiddleware();

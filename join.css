@@ -1,10 +1,10 @@
 .join-page {
-  --rule: rgba(85, 72, 56, 0.28);
+  --rule: var(--ink-faint);
   --error: #8f2f21;
   --success: #315a43;
 }
 
-.join-page a {
+.join-main a {
   color: inherit;
   text-decoration-color: var(--orange);
   text-decoration-thickness: 1px;
@@ -18,6 +18,7 @@
   outline-offset: 4px;
 }
 
+.join-page .simple-header,
 .join-main,
 .join-page .simple-footer {
   width: min(100% - 3rem, 55rem);
@@ -187,19 +188,18 @@
   width: 100%;
   min-height: 3.35rem;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--ink-faint);
+  border: 1px solid var(--input-border);
   border-radius: 0.25rem;
-  background: rgba(255, 252, 235, 0.28);
+  background: var(--paper);
   color: var(--basalt);
   font: inherit;
   font-size: 1rem;
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease;
 }
 
 .form-field input:hover,
 .form-field input:focus {
   border-color: var(--orange);
-  background: rgba(255, 252, 235, 0.48);
 }
 
 .field-help,
@@ -228,7 +228,7 @@
   padding: clamp(1.15rem, 3vw, 1.5rem);
   border: 1px solid var(--rule);
   border-radius: 0.5rem;
-  background: rgba(245, 237, 223, 0.42);
+  background: var(--sand);
   cursor: pointer;
 }
 
@@ -263,10 +263,10 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--orange);
-  border-radius: 0;
-  background: var(--orange-soft);
-  color: var(--basalt);
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: var(--orange);
+  color: var(--paper);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -275,7 +275,7 @@
   transition: background-color 180ms ease, opacity 180ms ease;
 }
 
-.join-submit:hover { background: var(--orange-soft-strong); }
+.join-submit:hover { background: var(--action-hover); }
 .join-submit:disabled { cursor: wait; opacity: 0.58; }
 
 .form-privacy {
@@ -303,6 +303,7 @@
 }
 
 @media (max-width: 560px) {
+  .join-page .simple-header,
   .join-main,
   .join-page .simple-footer { width: min(100% - 2rem, 55rem); }
   .join-form,

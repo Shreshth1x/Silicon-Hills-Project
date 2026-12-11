@@ -1,4 +1,3 @@
-/* One continuous document in the shared limestone palette, like Sponsor. */
 .refer-page {
   --error: #8f2f21;
   --success: #315a43;
@@ -57,19 +56,18 @@
   width: 100%;
   min-height: 3.35rem;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--ink-faint);
+  border: 1px solid var(--input-border);
   border-radius: 0.25rem;
-  background: rgba(255, 252, 235, 0.28);
+  background: var(--paper);
   color: var(--basalt);
   font: inherit;
   font-size: 1rem;
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease;
 }
 
 .form-field input:hover,
 .form-field input:focus {
   border-color: var(--orange);
-  background: rgba(255, 252, 235, 0.48);
 }
 
 .form-field input:focus-visible,
@@ -101,10 +99,10 @@
   gap: 1rem;
   margin-top: 0.5rem;
   padding: 0.875rem 1.125rem;
-  border: 1px solid var(--orange);
+  border: 1px solid transparent;
   border-radius: 0.25rem;
-  background: var(--paper);
-  color: var(--basalt);
+  background: var(--orange);
+  color: var(--paper);
   font: inherit;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -112,7 +110,7 @@
   transition: background-color 180ms ease, opacity 180ms ease;
 }
 
-.refer-submit:hover { background: var(--orange-soft); }
+.refer-submit:hover { background: var(--action-hover); }
 .refer-submit:disabled { cursor: wait; opacity: 0.58; }
 
 .refer-page .form-status {
