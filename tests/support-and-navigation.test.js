@@ -25,6 +25,7 @@ function navigation(html) {
 test('home is a static page with the copper mark, founder links and all eight actions', () => {
   const html = read('index.html');
   assert.doesNotMatch(html, /<script\b|wood-|skip-intro|data-logo-mosaic|href="\/about"/i);
+  assert.doesNotMatch(html, /Google sign-in required/i);
   assert.match(html, /<img class="mark" src="\/assets\/sh-copper\.webp"/);
   assert.match(html, /<p class="closing">We are where the best in Texas collide to change the world\.<\/p>/);
   assert.doesNotMatch(html, /noindex/);
@@ -32,8 +33,16 @@ test('home is a static page with the copper mark, founder links and all eight ac
   const links = navigation(html).map(([href]) => href);
   assert.deepEqual(links.sort(), [
     '/blog', '/donate', '/sponsorships', 'mailto:contact@siliconhillsproject.com',
-    'https://forms.gle/cpnMY6kZ5T8prHWN9', '/refer', '/members', '/companies'
+    'https://forms.gle/qGSskbXnfz6WxEwF8', '/refer', '/members', '/companies'
   ].sort());
+});
+
+test('both sponsorship calls to action open the 2027 Sponsor & Mentor form', () => {
+  const html = read('sponsorships.html');
+  const form = 'https://forms.gle/e3weCrAYXySxHbzZ9';
+  for (const label of ['Get in touch', 'Partner with Summit House']) {
+    assert.ok(html.includes(`href="${form}">${label}`), label);
+  }
 });
 
 test('legacy entry points lead directly to the home page', () => {
@@ -51,6 +60,7 @@ test('supporting pages link straight home and share navigation, styles and desti
   for (const filename of navigationPages) {
     const page = read(filename);
     assert.match(page, /<a class="brand" href="\/"/, filename);
+    assert.doesNotMatch(page, /Google sign-in required/i, filename);
     assert.match(page, /href="\/styles\.css/, filename);
     assert.doesNotMatch(page, /fonts\.googleapis|page-transitions|wood-loader/, filename);
     assert.deepEqual(navigation(page), expected, filename);
